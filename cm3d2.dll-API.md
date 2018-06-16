@@ -76,11 +76,11 @@ public virtual class InterfaceFileShare;
 | 1 | |
 | 2 | |
 | 3 | |
-| 4 | |
+| 4 | Internal function for `SetBaseDirectory` |
 | 5 | `void SetBaseDirectory(*this, char* path)` |
-| 6 | |
-| 7 | |
-| 8 | `void AddFolder(*this, char* path)` |
+| 6 | Internal function for `AddArchive` |
+| 7 |  |
+| 8 | Internal for `AddArchive` |
 | 9 | `void AddArchive(*this, char* path)` |
 | 10 | `void AddAutoPathForAllFolder(*this)` |
 | 11 | |
