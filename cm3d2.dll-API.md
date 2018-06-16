@@ -109,7 +109,7 @@ public virtual class InterfaceFileShare;
 | --- | --- |
 | 0 | `FileMemory* GetFile(*this, char* file_str)` |
 | 1 |  |
-| 2 | `std::vector<std::string*>* CreateList(*this, void* memory, char* path, ListType list_type)` |
+| 2 | `std::vector<std::string*>* CreateList(*this, std::vector<std::string*>* vector, char* path, ListType list_type)` |
 | 3 | (NOTE: Is structure; likely a lambda) |
 | 4 | |
 | 5 | |
