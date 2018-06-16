@@ -126,3 +126,16 @@ public virtual class InterfaceFileShare;
 | 0 | `bool IsValid(*this)` |
 | 1 | |
 
+## File lists
+
+A file list is a struct
+
+```c
+struct FileListData 
+{
+    std::vector<std::string*> *file_list;
+    int size;
+}
+```
+
+The pointer to the vector is a simple `IntPtr` in C#.
