@@ -52,6 +52,20 @@ The location is in bytes and relative to structure's start address.
 
 ### `FileSystemArchive`
 
+Signature:
+
+```cpp
+public class FileSystemArchive: public InterfaceFileSystem;
+
+public class InterfaceFileSystem: public InterfaceFileSystemAnsi, public InterfaceFileSystemWide, public InterfaceFileSystemUtf8;
+
+public class InterfaceFileSystemAnsi: public InterfaceFileShare;
+public class InterfaceFileSystemWide: public InterfaceFileShare;
+public class InterfaceFileSystemUtf8: public InterfaceFileShare;
+
+public virtual class InterfaceFileShare;
+```
+
 `FileSystemArchive` has the following functions:
 
 **First VFTable**
@@ -74,11 +88,29 @@ The location is in bytes and relative to structure's start address.
 | 13 | `void AddAutoPath(*this, char* path)` |
 | 14 | |
 
+**Second VFTable**
+
+| Index | Function signature |
+| --- | --- |
+| 0 | |
+| 1 | |
+| 2 | |
+
 **Third VFTable**
 
-* `vftable[0] => FileMemory* GetFile(*this_third, char* file_str)`
-* `vftable[2] => void* CreateList(*this_third, void* memory, char* path, ListType list_type)`
-* `vftable[8] => BOOL IsExistentFile(*this_third, char* path)`
+| Index | Function signature |
+| --- | --- |
+| 0 | `FileMemory* GetFile(*this, char* file_str)` |
+| 1 | `void* CreateList(*this, void* memory, char* path, ListType list_type)` |
+| 2 | |
+| 3 | (NOTE: Is structure; likely a lambda) |
+| 4 | |
+| 5 | |
+| 6 | |
+| 7 | |
+| 8 | `BOOL IsExistentFile(*this, char* path)` |
+| 9 | |
+| 10 | |
 
 **Fourth VFTable** (`InterfaceFileShare`)
 
