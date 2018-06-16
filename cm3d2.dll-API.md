@@ -56,11 +56,23 @@ The location is in bytes and relative to structure's start address.
 
 **First VFTable**
 
-* `vftable1[5] => SetBaseDirectory(*this, char* path)`
-* `vftable1[8] => AddFolder(*this, char* path)`
-* `vftable1[9] => AddArchive(*this, char* path)`
-* `vftable1[10] => AddAutoPathForAllFolder(*this)`
-* `vftable1[13] => AddAutoPath(*this, char* path)`
+| Index | Function signature |
+| ---- | ------ |
+| 0 | |
+| 1 | |
+| 2 | |
+| 3 | |
+| 4 | |
+| 5 | `void SetBaseDirectory(*this, char* path)` |
+| 6 | |
+| 7 | |
+| 8 | `void AddFolder(*this, char* path)` |
+| 9 | `void AddArchive(*this, char* path)` |
+| 10 | `void AddAutoPathForAllFolder(*this)` |
+| 11 | |
+| 12 | |
+| 13 | `void AddAutoPath(*this, char* path)` |
+| 14 | |
 
 **Third VFTable**
 
@@ -68,7 +80,7 @@ The location is in bytes and relative to structure's start address.
 * `vftable[2] => void* CreateList(*this_third, void* memory, char* path, ListType list_type)`
 * `vftable[8] => BOOL IsExistentFile(*this_third, char* path)`
 
-**Fourth VFTable**
+**Fourth VFTable** (`InterfaceFileShare`)
 
 `vftable[0] => bool IsValid(*this)`
 
