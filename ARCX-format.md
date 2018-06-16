@@ -1,22 +1,11 @@
 ## Format structure (basic idea)
 
-### Primitive types
-
-```c
-struct string 
-{
-    uint16 charDataLength; //This is length in bytes, not characters. 
-    //Easier to go readBytes(length) and decode that using the .NET UTF-16 converter
-    wchar[] characters;
-}
-```
-
 ### Archive structure
 
 ```c
 struct ARC 
 {
-    string magic = "ARCX";
+    char[] magic = "ARCX"; //note that this is the direct ASCII byte representation, does not use the established string format
     uint16 version;
     uint64 headerOffset;
     blob compressedChunks;
@@ -43,11 +32,10 @@ struct Header
 struct File
 {
     string path;               // Path of the file. Can contain subdirectories separated by "/"
-    uint8 contentType;         // Such as audio, texture
-    uint8 contentSubtype;      // Such as TEX, raw DX5
-    uint64 size;               // Size of the file. Used to determine the number of chunks to read (?)
-    uint32 chunkID;            // Chunk ID that has the file
+    int32 chunkID;            // Chunk ID that has the file
+    uint16 contentType;         // Such as TEX texture, DDS texture
     uint64 offset;             // Offset within a chunk
+    uint64 size;               // Size of the file. Used to determine the number of chunks to read (?)
 }
 ```
 
@@ -56,6 +44,7 @@ struct File
 ```c
 struct ArchiveChunk
 {
+    int32 ID;
     uint8 compressionType;
     uint8 compressionFlags;
     uint32 CRC32;
