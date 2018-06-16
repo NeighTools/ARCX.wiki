@@ -108,8 +108,8 @@ public virtual class InterfaceFileShare;
 | Index | Function signature |
 | --- | --- |
 | 0 | `FileMemory* GetFile(*this, char* file_str)` |
-| 1 | `void* CreateList(*this, void* memory, char* path, ListType list_type)` |
-| 2 | |
+| 1 |  |
+| 2 | `void* CreateList(*this, void* memory, char* path, ListType list_type)` |
 | 3 | (NOTE: Is structure; likely a lambda) |
 | 4 | |
 | 5 | |
