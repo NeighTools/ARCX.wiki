@@ -79,18 +79,4 @@ The location is in bytes and relative to structure's start address.
 | -------- | -------- | -------- | -------- |
 | Address | `40` | | Pointer to `AddFolder_Impl` |
 
-## Internal functions
-
-Here's a table of some internal functions and their (assumed) signatures:
-
-CM3D2.dll uses MSx64 calling convention (i.e. arguments are passed to `rcx`, `rdx`, `r8`, `r9` and then the stack in right-to-left order)
-
-
-| Function name | Signature | Notes |
-| -------- | -------- | -------- |
-| `AddFolder_Impl`     | `int* internals_ptr, char* folder`     | Traverses through the given folder (relative to game root) and caches all found files.     |
-| `AddArchive_Impl` | `int* internals_ptr, char* path` | Adds an archive to the cache |
-| `GetFile_Impl`| `int** get_file_funcs , char* path, int* file_out` | Loads a file from the given path and returns a structure that holds the file info |
-
-
 
