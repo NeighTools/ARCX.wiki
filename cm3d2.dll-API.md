@@ -87,6 +87,13 @@ public virtual class InterfaceFileShare;
 | 12 | |
 | 13 | `void AddAutoPath(*this, char* path)` |
 | 14 | |
+| 15 | |
+| 16 | |
+| 17 | |
+| 18 | |
+| 19 | |
+| 20 | |
+| 21 | Pointer to `_LocaleUpdate::GetLocaleT()` |
 
 **Second VFTable**
 
@@ -114,13 +121,8 @@ public virtual class InterfaceFileShare;
 
 **Fourth VFTable** (`InterfaceFileShare`)
 
-`vftable[0] => bool IsValid(*this)`
-
-
-### Windows internals
-
-| Type | Location (HEX) | Value (at the time of debugging) | Notes |
-| -------- | -------- | -------- | -------- |
-| Address | `40` | | Pointer to `AddFolder_Impl` |
-
+| Index | Function signature |
+| --- | --- |
+| 0 | `bool IsValid(*this)` |
+| 1 | |
 
