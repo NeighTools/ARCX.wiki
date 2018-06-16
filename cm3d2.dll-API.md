@@ -95,13 +95,13 @@ public virtual class InterfaceFileShare;
 | 20 | |
 | 21 | Pointer to `_LocaleUpdate::GetLocaleT()` |
 
-**Second VFTable**
+**Second VFTable (implements `InterfaceFileSystemWide`)**
 
 | Index | Function signature |
 | --- | --- |
 | 0 | |
 | 1 | |
-| 2 | |
+| 2 | `CreateFileTraverse_Impl` (used only locally, not in the public API) |
 
 **Third VFTable**
 
