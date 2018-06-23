@@ -35,12 +35,8 @@ The location is in bytes and relative to structure's start address.
 | Address | `18` | `0x7FFF0F641D88` | Pointer to compile-time constant; Value: `0xF8FF FFFF 6000 0000` |
 | Address | `20` | `0x7FFF0F641A50` | Pointer to a part of vftable for `FileSystemArchive` |
 | Address | `28` | `0x7FFF0F641C30` | Pointer to compile-time constant; Value: `0xF8FF FFFF 5000 0000` |
-| Value | `30` | `0x0000ADBA0DF0ADBA`| Junk? |
-| Value | `40` | `0x0` | NULL |
-| Address | `48` | | NULL |
-| Address | `50` | qword, varies between runs | |
-| Value | `58` | `0x0` | NULL |
-| Address | `60` | qword, varies between runs | |
+| std::wstring | `30` - `50` | `0x0000ADBA0DF0ADBA`| Current base directory |
+| std::list | `58`-`60` | `0x0` | List of loaded ARCs? |
 | Value | `68` | `0x0` | NULL |
 | Value   | `70` | `0x0DF0ADBA00000000` | Junk? |
 | Address | `78` | `0x7FFF0F6419D8` | Pointer to vftable of `FileSystemArchive` |
