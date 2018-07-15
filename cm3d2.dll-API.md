@@ -144,5 +144,16 @@ VTable structure:
 
 | Index | Function signature | Notes |
 | --- | --- | --- |
-| 0 | IFile::close(this, bool free) | Closes the file and optionally frees the pointer
-| 1 | 
+| 0 | FileMemory* FileMemory::dispose(this, bool disposing) | Disposes of the object and file pointer |
+| 1 | bool FileMemory::close_file(this) | Closes and frees raw file handler/pointer. Returns true if failed (?) |
+| 2 | bool FileMemory::seek(this, uint64_t dist, bool absolute) | Moves the read header by the given number of bytes absolutely or relatively. Return true on success |
+| 3 | uint64_t FileMemory::read(this, void* buffer, uint64_t length) | Reads at most `length` bytes into the given buffer. Returns the number of bytes actually read |
+| 4 | uint64_t FileMemory::read_from(this, void* buffer, uint64_t pos, uint64_t length) | Reads at most `length` bytes into the given buffer from absolute position `pos`. Returns the number of bytes actually read |
+| 5 | bool FileMemory::is_open(this) | Checks whether the file is open
+| 6 | uint64_t FileMemory::tell(this) | Returns current position (?)
+| 7 | void* FileMemory::next_file_ptr(this) |
+| 8 | uint64_t FileMemory::unknown1(this) |
+| 9 | uint64_t FileMemory::length(this) |
+| 10 | bool FileMemory::set_file(this, void* data_ptr, uint64_t data_length, uint64_t file_offset) | Starts tracking the given file
+| 11 | bool FileMemory::change_file_ptr2(this, void* data_ptr, uint64_t data_lengthm uint64_t file_offset) |
+| 12 | size_t FileMemory::move_file_ptr(this, void* dest, void* src, size_t len) |
