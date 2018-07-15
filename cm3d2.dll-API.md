@@ -135,3 +135,14 @@ struct FileListData
 ```
 
 The pointer to the vector is a simple `IntPtr` in C#.
+
+## File
+
+The API provides two main file types: `Win32File` (WINAPI), `FileNormalWindows` (C file API), `FileMemory` (memory). 
+
+VTable structure:
+
+| Index | Function signature | Notes |
+| --- | --- | --- |
+| 0 | IFile::close(this, bool free) | Closes the file and optionally frees the pointer
+| 1 | 
