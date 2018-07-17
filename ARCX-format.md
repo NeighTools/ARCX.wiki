@@ -19,9 +19,9 @@ struct ARC
 struct Header
 {
     uint64 fileCount;
-    File[fileCount] files;
     uint32 targetChunkSize;
     uint64 chunkCount;
+    File[fileCount] files;
     ArchiveChunk[chunkCount] chunks;
 }
 ```
