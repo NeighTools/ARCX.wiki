@@ -150,10 +150,9 @@ VTable structure:
 | 3 | uint64_t FileMemory::read(this, void* buffer, uint64_t length) | Reads at most `length` bytes into the given buffer. Returns the number of bytes actually read |
 | 4 | uint64_t FileMemory::read_from(this, void* buffer, uint64_t pos, uint64_t length) | Reads at most `length` bytes into the given buffer from absolute position `pos`. Returns the number of bytes actually read |
 | 5 | bool FileMemory::is_open(this) | Checks whether the file is open
-| 6 | uint64_t FileMemory::tell(this) | Returns current position (?)
-| 7 | void* FileMemory::next_file_ptr(this) |
-| 8 | uint64_t FileMemory::unknown1(this) |
-| 9 | uint64_t FileMemory::length(this) |
-| 10 | bool FileMemory::set_file(this, void* data_ptr, uint64_t data_length, uint64_t file_offset) | Starts tracking the given file
-| 11 | bool FileMemory::change_file_ptr2(this, void* data_ptr, uint64_t data_lengthm uint64_t file_offset) |
-| 12 | size_t FileMemory::move_file_ptr(this, void* dest, void* src, size_t len) |
+| 6 | void* FileMemory::get_data_ptr(this) | Returns pointer to the data this FileMemory handles. Pretty much like c_ptr().
+| 7 | uint64_t FileMemory::tell(this) | Current read position |
+| 8 | uint64_t FileMemory::length(this) | Total size of the current file |
+| 9 | bool FileMemory::set_file(this, void* data_ptr, uint64_t data_length, uint64_t file_offset) | Initializes this FileMemory to track the given data from the specified offset. file_offset allows to track only a slice of the file instead of the whole file |
+| 10 | bool FileMemory::change_file_ptr2(this, void* data_ptr, uint64_t data_length, uint64_t file_offset) | Does pretty much the same thing as set_file. Don't know why there is a duplicate. |
+| 11 | size_t FileMemory::move_memory(this, void* dest, void* src, size_t len) | Moves data from one place to another. |
