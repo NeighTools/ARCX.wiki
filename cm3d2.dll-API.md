@@ -95,9 +95,9 @@ public virtual class InterfaceFileShare;
 
 | Index | Function signature |
 | --- | --- |
-| 0 | |
+| 0 | `GetFileW(this, wchar_t* path)` |
 | 1 | |
-| 2 | `CreateFileTraverse_Impl` (used only locally, not in the public API) |
+| 2 | `CreateFileListW(this, std::vector<std::wstring>* vec, wchar_t* path, ListType list_type)` |
 
 **Third VFTable**
 
