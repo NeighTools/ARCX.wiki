@@ -51,15 +51,15 @@ The location is in bytes and relative to structure's start address.
 Signature:
 
 ```cpp
-public class FileSystemArchive: public InterfaceFileSystem;
+class FileSystemArchive: public InterfaceFileSystem;
 
-public class InterfaceFileSystem: public InterfaceFileSystemAnsi, public InterfaceFileSystemWide, public InterfaceFileSystemUtf8;
+class InterfaceFileSystem: public InterfaceFileSystemAnsi, public InterfaceFileSystemWide, public InterfaceFileSystemUtf8;
 
-public class InterfaceFileSystemAnsi: public InterfaceFileShare;
-public class InterfaceFileSystemWide: public InterfaceFileShare;
-public class InterfaceFileSystemUtf8: public InterfaceFileShare;
+class InterfaceFileSystemAnsi: public InterfaceFileShare;
+class InterfaceFileSystemWide: public InterfaceFileShare;
+class InterfaceFileSystemUtf8: public InterfaceFileShare;
 
-public virtual class InterfaceFileShare;
+virtual class InterfaceFileShare;
 ```
 
 `FileSystemArchive` has the following functions:
