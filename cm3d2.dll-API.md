@@ -27,19 +27,19 @@ The archives' internals contains the following values.
 
 The location is in bytes and relative to structure's start address.
 
-| Type | Location (HEX) | Value | Notes |
+| Type | Location (HEX) | Notes |
 | -------- | -------- | -------- | -------- |
-| Address | `0` | `0x7FFF0F641A10` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address     | `8` | `0x7FFF0F6419E8` | Pointer to compile-time constant; Value: `0xF8FF FFFF 7000 0000` |
-| Address | `10` | `0x7FFF0F641498` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address | `18` | `0x7FFF0F641D88` | Pointer to compile-time constant; Value: `0xF8FF FFFF 6000 0000` |
-| Address | `20` | `0x7FFF0F641A50` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address | `28` | `0x7FFF0F641C30` | Pointer to compile-time constant; Value: `0xF8FF FFFF 5000 0000` |
-| std::wstring | `30` - `50` | `0x0000ADBA0DF0ADBA`| Current base directory |
-| std::list | `58`-`60` | `0x0` | List of loaded ARCs? |
+| Address | `0` | Pointer to a part of vftable for `FileSystemArchive` |
+| Address     | `8` | Pointer to compile-time constant; Value: `0xF8FF FFFF 7000 0000` |
+| Address | `10` | Pointer to a part of vftable for `FileSystemArchive` |
+| Address | `18` | Pointer to compile-time constant; Value: `0xF8FF FFFF 6000 0000` |
+| Address | `20` | Pointer to a part of vftable for `FileSystemArchive` |
+| Address | `28` | Pointer to compile-time constant; Value: `0xF8FF FFFF 5000 0000` |
+| std::wstring | `30` - `50` | Current base directory |
+| std::list | `58`-`60` | List of loaded ARCs? |
 | Value | `68` | `0x0` | NULL |
-| Value   | `70` | `0x0DF0ADBA00000000` | Junk? |
-| Address | `78` | `0x7FFF0F6419D8` | Pointer to vftable of `FileSystemArchive` |
+| Value   | `70` | Junk? |
+| Address | `78` | Pointer to vftable of `FileSystemArchive` |
 
 #### Notes
 
