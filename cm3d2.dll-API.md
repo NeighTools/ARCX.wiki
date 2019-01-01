@@ -28,7 +28,7 @@ The archives' internals contains the following values.
 The location is in bytes and relative to structure's start address.
 
 | Type | Location (HEX) | Notes |
-| -------- | -------- | -------- | -------- |
+| -------- | -------- | -------- |
 | Address | `0` | Pointer to a part of vftable for `FileSystemArchive` |
 | Address     | `8` | Pointer to compile-time constant; Value: `0xF8FF FFFF 7000 0000` |
 | Address | `10` | Pointer to a part of vftable for `FileSystemArchive` |
