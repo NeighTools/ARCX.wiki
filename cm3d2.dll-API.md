@@ -140,19 +140,37 @@ The pointer to the vector is a simple `IntPtr` in C#.
 
 The API provides two main file types: `Win32File` (WINAPI), `FileNormalWindows` (C file API), `FileMemory` (memory). 
 
+Signature:
+```cpp
+class FileMemory {
+    virtual FileMemory* dispose(bool disposing) = 0;
+    virtual bool close_file() = 0;
+    virtual bool seek(uint64_t dist, bool absolute) = 0;
+    virtual uint64_t read(void* buffer, uint64_t length) = 0;
+    virtual uint64_t read_from(void* buffer, uint64_t pos, uint64_t length) = 0;
+    virtual bool is_open() = 0;
+    virtual void* get_data_ptr() = 0;
+    virtual uint64_t tell() = 0;
+    virtual uint64_t length() = 0;
+    virtual bool set_file(void* data_ptr, uint64_t data_length, uint64_t file_offset) = 0;
+    virtual bool change_file_ptr2(void* data_ptr, uint64_t data_length, uint64_t file_offset) = 0;
+    virtual size_t move_memory(void* dest, void* src, size_t len) = 0;
+}
+```
+
 VTable structure:
 
-| Index | Function signature | Notes |
+| Index | Function name | Notes |
 | --- | --- | --- |
-| 0 | FileMemory* FileMemory::dispose(this, bool disposing) | Disposes of the object and file pointer |
-| 1 | bool FileMemory::close_file(this) | Closes and frees raw file handler/pointer. Returns true if failed (?) |
-| 2 | bool FileMemory::seek(this, uint64_t dist, bool absolute) | Moves the read header by the given number of bytes absolutely or relatively. Return true on success |
-| 3 | uint64_t FileMemory::read(this, void* buffer, uint64_t length) | Reads at most `length` bytes into the given buffer. Returns the number of bytes actually read |
-| 4 | uint64_t FileMemory::read_from(this, void* buffer, uint64_t pos, uint64_t length) | Reads at most `length` bytes into the given buffer from absolute position `pos`. Returns the number of bytes actually read |
-| 5 | bool FileMemory::is_open(this) | Checks whether the file is open
-| 6 | void* FileMemory::get_data_ptr(this) | Returns pointer to the data this FileMemory handles. Pretty much like c_ptr().
-| 7 | uint64_t FileMemory::tell(this) | Current read position |
-| 8 | uint64_t FileMemory::length(this) | Total size of the current file |
-| 9 | bool FileMemory::set_file(this, void* data_ptr, uint64_t data_length, uint64_t file_offset) | Initializes this FileMemory to track the given data from the specified offset. file_offset allows to track only a slice of the file instead of the whole file |
-| 10 | bool FileMemory::change_file_ptr2(this, void* data_ptr, uint64_t data_length, uint64_t file_offset) | Does pretty much the same thing as set_file. Don't know why there is a duplicate. |
-| 11 | size_t FileMemory::move_memory(this, void* dest, void* src, size_t len) | Moves data from one place to another. |
+| 0 | `dispose` | Disposes of the object and file pointer |
+| 1 | `close_file` | Closes and frees raw file handler/pointer. Returns true if failed (?) |
+| 2 | `seek` | Moves the read header by the given number of bytes absolutely or relatively. Return true on success |
+| 3 | `read` | Reads at most `length` bytes into the given buffer. Returns the number of bytes actually read |
+| 4 | `read_from` | Reads at most `length` bytes into the given buffer from absolute position `pos`. Returns the number of bytes actually read |
+| 5 | `is_open` | Checks whether the file is open
+| 6 | `get_data_ptr` | Returns pointer to the data this FileMemory handles. Pretty much like c_ptr().
+| 7 | `tell` | Current read position |
+| 8 | `length` | Total size of the current file |
+| 9 | `set_file` | Initializes this FileMemory to track the given data from the specified offset. file_offset allows to track only a slice of the file instead of the whole file |
+| 10 | `change_file_ptr2` | Does pretty much the same thing as `set_file`. Don't know why there is a duplicate. |
+| 11 | `move_memory` | Moves data from one place to another. |
