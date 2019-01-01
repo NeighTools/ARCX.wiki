@@ -39,7 +39,7 @@ The location is in bytes and relative to structure's start address.
 | std::list | `11`-`12` | List of loaded ARCs? |
 | Value | `13` | `0x0` | NULL |
 | Value   | `14` | Junk? |
-| Address | `15` | Pointer to vftable of `InterfaceFileShare` |
+| Address | `15` | Pointer to vtable of `InterfaceFileShare` |
 
 #### Notes
 
