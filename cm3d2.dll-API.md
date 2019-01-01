@@ -27,19 +27,19 @@ The archives' internals contains the following values.
 
 The location is in bytes and relative to structure's start address.
 
-| Type | Location (HEX) | Notes |
+| Type | Offset (QWORDS) | Notes |
 | -------- | -------- | -------- |
-| Address | `0` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address     | `8` | Pointer to something |
-| Address | `10` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address | `18` | Pointer to something |
-| Address | `20` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address | `28` | Pointer to something |
-| std::wstring | `30` - `50` | Current base directory |
-| std::list | `58`-`60` | List of loaded ARCs? |
-| Value | `68` | `0x0` | NULL |
-| Value   | `70` | Junk? |
-| Address | `78` | Pointer to vftable of `FileSystemArchive` |
+| Address | `0` | Pointer to vtable of `FileSystemArchive` |
+| Address     | `1` | Pointer to something |
+| Address | `2` | Pointer to vtable of `InterfaceFileSystemWide` |
+| Address | `3` | Pointer to something |
+| Address | `4` | Pointer to vtable of `InterfaceFileSystemUtf8` |
+| Address | `5` | Pointer to something |
+| std::wstring | `6` - `10` | Current base directory |
+| std::list | `11`-`12` | List of loaded ARCs? |
+| Value | `13` | `0x0` | NULL |
+| Value   | `14` | Junk? |
+| Address | `15` | Pointer to vftable of `InterfaceFileShare` |
 
 #### Notes
 
