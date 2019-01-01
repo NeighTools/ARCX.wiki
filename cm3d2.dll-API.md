@@ -43,8 +43,8 @@ The location is in bytes and relative to structure's start address.
 
 #### Notes
 
-* Only the *4 top bytes* are used fron `8`, `18` and `28`. Thus essentially they contain values `70`, `60` and `50` respectively
-* qword at `0x7FFF26350DE8` contains a running counter (of how many filesystems are initialized?)
+* Only the *4 top bytes* are used from `1`, `3` and `5`. Thus essentially they contain values `70`, `60` and `50` respectively. They probably mean the size of the vtables.
+* There is a global counter for all initialized archives
 
 ### `FileSystemArchive`
 
