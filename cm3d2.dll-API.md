@@ -30,11 +30,11 @@ The location is in bytes and relative to structure's start address.
 | Type | Location (HEX) | Notes |
 | -------- | -------- | -------- |
 | Address | `0` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address     | `8` | Pointer to compile-time constant; Value: `0xF8FF FFFF 7000 0000` |
+| Address     | `8` | Pointer to something |
 | Address | `10` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address | `18` | Pointer to compile-time constant; Value: `0xF8FF FFFF 6000 0000` |
+| Address | `18` | Pointer to something |
 | Address | `20` | Pointer to a part of vftable for `FileSystemArchive` |
-| Address | `28` | Pointer to compile-time constant; Value: `0xF8FF FFFF 5000 0000` |
+| Address | `28` | Pointer to something |
 | std::wstring | `30` - `50` | Current base directory |
 | std::list | `58`-`60` | List of loaded ARCs? |
 | Value | `68` | `0x0` | NULL |
