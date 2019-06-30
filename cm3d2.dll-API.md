@@ -143,7 +143,7 @@ The API provides two main file types: `Win32File` (WINAPI), `FileNormalWindows` 
 Signature:
 ```cpp
 class FileMemory {
-    virtual FileMemory* dispose(bool disposing) = 0;
+    virtual ~FileMemory() = 0;
     virtual bool close_file() = 0;
     virtual bool seek(uint64_t dist, bool absolute) = 0;
     virtual uint64_t read(void* buffer, uint64_t length) = 0;
